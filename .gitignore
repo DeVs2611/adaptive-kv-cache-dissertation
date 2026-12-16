@@ -1,8 +1,0 @@
-.DS_Store
-.ipynb_checkpoints/
-__pycache__/
-.venv/
-.env
-
-/report/main.tex
-/report/references.bib
