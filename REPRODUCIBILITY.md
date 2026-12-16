@@ -33,25 +33,25 @@ Experiment stages ──┤
 
 The four experiment notebooks have distinct roles:
 
-- `Notebook_1.ipynb` evaluates fixed policies in Google Colab and writes directly to Google Drive.
-- `Notebook_2.ipynb` evaluates the rule controller in Google Colab and writes directly to Google Drive.
-- `Notebook_3.ipynb` generates ML features, trains and evaluates models locally on the Mac. Its export bundle must be uploaded manually to Google Drive.
-- `Notebook_5.ipynb` performs the supplementary expanded-WildChat experiment locally. Its required outputs and stream file must be uploaded manually to Google Drive.
-- `Notebook_4.ipynb` reads the completed Drive artefacts, validates their provenance, and generates the final comparisons, statistics, tables and figures.
+- [`Notebooks/Notebook_1.ipynb`](Notebooks/Notebook_1.ipynb) evaluates fixed policies in Google Colab and writes directly to Google Drive.
+- [`Notebooks/Notebook_2.ipynb`](Notebooks/Notebook_2.ipynb) evaluates the rule controller in Google Colab and writes directly to Google Drive.
+- [`Notebooks/Notebook_3.ipynb`](Notebooks/Notebook_3.ipynb) generates ML features, trains and evaluates models locally on the Mac. Its export bundle must be uploaded manually to Google Drive.
+- [`Notebooks/Notebook_5.ipynb`](Notebooks/Notebook_5.ipynb) performs the supplementary expanded-WildChat experiment locally. Its required outputs and stream file must be uploaded manually to Google Drive.
+- [`Notebooks/Notebook_4.ipynb`](Notebooks/Notebook_4.ipynb) reads the completed Drive artefacts, validates their provenance, and generates the final comparisons, statistics, tables and figures.
 
 Notebook 5 is a separate experiment stage, but it has one local input dependency: it loads the frozen model pipelines and canonical WildChat identity created by Notebook 3. It does not depend on Notebook 1, Notebook 2 or Notebook 4. Notebook 1 and Notebook 2 do not depend on each other's result files.
 
 ## Final Notebook Inventory
 
-The inspected final notebooks are located in the dissertation workspace and have these exact filenames:
+All five notebooks are in the [Notebooks folder](Notebooks/). The paths below are relative to the repository root.
 
 | Notebook | Platform | Role |
 |---|---|---|
-| `Notebook_1.ipynb` | Google Colab | Canonical workloads, fixed-policy development grid, held-out fixed-policy replay and fixed-policy figures |
-| `Notebook_2.ipynb` | Google Colab | Rule-controller replay, decision logs, timing and FIFO100-to-Utility diagnostic schedule |
-| `Notebook_3.ipynb` | Local Mac Jupyter | ML feature shards, model training, operational controllers and actual-state oracle evaluation |
-| `Notebook_4.ipynb` | Google Colab | Final aggregation, statistical analysis, report tables, report figures and validation |
-| `Notebook_5.ipynb` | Local Mac Jupyter | Supplementary 1,000-request WildChat evaluation using frozen Notebook 3 models |
+| [`Notebooks/Notebook_1.ipynb`](Notebooks/Notebook_1.ipynb) | Google Colab | Canonical workloads, fixed-policy development grid, held-out fixed-policy replay and fixed-policy figures |
+| [`Notebooks/Notebook_2.ipynb`](Notebooks/Notebook_2.ipynb) | Google Colab | Rule-controller replay, decision logs, timing and FIFO100-to-Utility diagnostic schedule |
+| [`Notebooks/Notebook_3.ipynb`](Notebooks/Notebook_3.ipynb) | Local Mac Jupyter | ML feature shards, model training, operational controllers and actual-state oracle evaluation |
+| [`Notebooks/Notebook_4.ipynb`](Notebooks/Notebook_4.ipynb) | Google Colab | Final aggregation, statistical analysis, report tables, report figures and validation |
+| [`Notebooks/Notebook_5.ipynb`](Notebooks/Notebook_5.ipynb) | Local Mac Jupyter | Supplementary 1,000-request WildChat evaluation using frozen Notebook 3 models |
 
 Do not substitute older notebooks with similar names. The final files above contain the corrected V2 implementation and validation logic.
 
@@ -103,18 +103,17 @@ Notebooks 3 and 5 use this fixed local root:
 
 Do not change this path. Notebook 5 expects Notebook 3's model checkpoints and canonical streams under the same root.
 
-A suitable local environment can be created without changing either notebook:
+From the root of your local repository, run these commands to create the environment and launch Jupyter:
 
 ```bash
-cd ~/Downloads
-python3 -m venv kv-cache-venv
+python3 -m venv ~/Downloads/kv-cache-venv
 source ~/Downloads/kv-cache-venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install jupyter numpy pandas matplotlib scipy scikit-learn joblib datasets
 jupyter notebook
 ```
 
-Open `Notebook_3.ipynb` or `Notebook_5.ipynb` from Jupyter. Keep the machine connected to power, retain ample free disk space, and avoid running other memory-intensive workloads. The saved Notebook 3 run used approximately 357 MB for oracle snapshots alone; total checkpoint storage is larger.
+Open [`Notebooks/Notebook_3.ipynb`](Notebooks/Notebook_3.ipynb) or [`Notebooks/Notebook_5.ipynb`](Notebooks/Notebook_5.ipynb) from Jupyter. Keep the machine connected to power, retain ample free disk space, and avoid running other memory-intensive workloads. The saved Notebook 3 run used approximately 357 MB for oracle snapshots alone; total checkpoint storage is larger.
 
 ### External datasets
 
@@ -226,7 +225,7 @@ If Notebook 1 and Notebook 2 are launched independently against an already popul
 
 ### Platform and paths
 
-- Notebook: `Notebook_1.ipynb`
+- Notebook: [`Notebooks/Notebook_1.ipynb`](Notebooks/Notebook_1.ipynb)
 - Platform: Google Colab
 - Root: `/content/drive/MyDrive/kv_cache_dissertation_fixed_v2`
 - Stage root: `01_fixed/`
@@ -271,7 +270,7 @@ The notebook must finish with 480 validated development rows and 120 unique held
 
 ### Platform and paths
 
-- Notebook: `Notebook_2.ipynb`
+- Notebook: [`Notebooks/Notebook_2.ipynb`](Notebooks/Notebook_2.ipynb)
 - Platform: Google Colab
 - Root: `/content/drive/MyDrive/kv_cache_dissertation_fixed_v2`
 - Stage root: `02_rule/`
@@ -322,7 +321,7 @@ The final summaries must contain 24 rule conditions and 24 diagnostic-schedule c
 
 ### Platform and paths
 
-- Notebook: `Notebook_3.ipynb`
+- Notebook: [`Notebooks/Notebook_3.ipynb`](Notebooks/Notebook_3.ipynb)
 - Platform: local Jupyter Notebook on the Mac
 - Root: `~/Downloads/kv_cache_dissertation_fixed_v2_local`
 - Feature checkpoints: `feature_shards/`
@@ -423,7 +422,7 @@ Notebook 4 first looks for the required CSVs at `03_ml/` or `03_ml/outputs/`. If
 
 ### Platform and local dependency
 
-- Notebook: `Notebook_5.ipynb`
+- Notebook: [`Notebooks/Notebook_5.ipynb`](Notebooks/Notebook_5.ipynb)
 - Platform: local Jupyter Notebook on the Mac
 - Root: `~/Downloads/kv_cache_dissertation_fixed_v2_local/05_wildchat_expanded`
 - Read-only input root: `~/Downloads/kv_cache_dissertation_fixed_v2_local`
@@ -503,7 +502,7 @@ At minimum, upload all CSVs from `outputs/`, the stream CSV from `streams/`, and
 
 ### Platform and paths
 
-- Notebook: `Notebook_4.ipynb`
+- Notebook: [`Notebooks/Notebook_4.ipynb`](Notebooks/Notebook_4.ipynb)
 - Platform: Google Colab
 - Input root: `/content/drive/MyDrive/kv_cache_dissertation_fixed_v2`
 - Final root: `04_final/`
@@ -577,7 +576,7 @@ Notebook 4 requires these Notebook 5 outputs:
 
 ### Running Notebook 4
 
-1. Open `Notebook_4.ipynb` in Google Colab.
+1. Open [`Notebooks/Notebook_4.ipynb`](Notebooks/Notebook_4.ipynb) in Google Colab.
 2. Connect the runtime and allow Google Drive mounting.
 3. Confirm that the printed root is `/content/drive/MyDrive/kv_cache_dissertation_fixed_v2`.
 4. Run all cells from top to bottom.
@@ -688,14 +687,14 @@ Notebook 4 prefers directly visible ML CSVs when `ml_controller_summary_v2.csv` 
 
 - [ ] Use the exact five notebook filenames listed above.
 - [ ] Leave all paths, seeds, versions, capacities and policy settings unchanged.
-- [ ] Run `Notebook_1.ipynb` in Google Colab and confirm its final checks.
-- [ ] Run `Notebook_2.ipynb` in Google Colab and confirm its final checks.
-- [ ] Run `Notebook_3.ipynb` in local Jupyter and confirm the export bundle.
-- [ ] Run `Notebook_5.ipynb` in local Jupyter after Notebook 3's frozen models are available.
+- [ ] Run [`Notebooks/Notebook_1.ipynb`](Notebooks/Notebook_1.ipynb) in Google Colab and confirm its final checks.
+- [ ] Run [`Notebooks/Notebook_2.ipynb`](Notebooks/Notebook_2.ipynb) in Google Colab and confirm its final checks.
+- [ ] Run [`Notebooks/Notebook_3.ipynb`](Notebooks/Notebook_3.ipynb) in local Jupyter and confirm the export bundle.
+- [ ] Run [`Notebooks/Notebook_5.ipynb`](Notebooks/Notebook_5.ipynb) in local Jupyter after Notebook 3's frozen models are available.
 - [ ] Upload Notebook 3 outputs to `MyDrive/kv_cache_dissertation_fixed_v2/03_ml/`.
 - [ ] Upload Notebook 5 outputs, stream and manifests to `MyDrive/kv_cache_dissertation_fixed_v2/05_wildchat_expanded/`.
 - [ ] Confirm that Drive contains the canonical streams and completed `01_fixed/` and `02_rule/` stages.
-- [ ] Run `Notebook_4.ipynb` in Google Colab only after the aggregation barrier is satisfied.
+- [ ] Run [`Notebooks/Notebook_4.ipynb`](Notebooks/Notebook_4.ipynb) in Google Colab only after the aggregation barrier is satisfied.
 - [ ] Confirm that primary and supplementary validation tables contain no failed checks.
 - [ ] Retain the primary 24-condition analysis separately from expanded WildChat.
 
