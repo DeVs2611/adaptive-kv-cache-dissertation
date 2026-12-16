@@ -73,7 +73,7 @@ The same streams appear at several capacities, so the 24 conditions are statisti
 
 ## Running the experiments
 
-Clone the repository to get the notebooks, prepared streams, model checkpoints and saved outputs.
+Clone the repository to get the [five notebooks](Notebooks/), prepared streams, model checkpoints and saved outputs.
 
 ```bash
 git clone https://github.com/DeVs2611/adaptive-kv-cache-dissertation.git
@@ -86,11 +86,11 @@ For a fresh run, follow the [execution guide](REPRODUCIBILITY.md) for dependenci
 
 | Notebook | Environment | Purpose |
 |---|---|---|
-| [1 · Fixed policies](Notebook_1.ipynb) | Google Colab | Build the request streams and evaluate the fixed baselines |
-| [2 · Rule controller](Notebook_2.ipynb) | Google Colab | Replay the rule controller and record switches and timing |
-| [3 · Learned controllers](Notebook_3.ipynb) | Local Jupyter | Generate features, train models and compare decisions with hindsight |
-| [5 · Extended WildChat](Notebook_5.ipynb) | Local Jupyter | Reuse the frozen models from Notebook 3 on the longer sequence |
-| [4 · Reporting](Notebook_4.ipynb) | Google Colab | Check the collected outputs, calculate rankings and generate report figures |
+| [1 · Fixed policies](Notebooks/Notebook_1.ipynb) | Google Colab | Build the request streams and evaluate the fixed baselines |
+| [2 · Rule controller](Notebooks/Notebook_2.ipynb) | Google Colab | Replay the rule controller and record switches and timing |
+| [3 · Learned controllers](Notebooks/Notebook_3.ipynb) | Local Jupyter | Generate features, train models and compare decisions with hindsight |
+| [5 · Extended WildChat](Notebooks/Notebook_5.ipynb) | Local Jupyter | Reuse the frozen models from Notebook 3 on the longer sequence |
+| [4 · Reporting](Notebooks/Notebook_4.ipynb) | Google Colab | Check the collected outputs, calculate rankings and generate report figures |
 
 The Colab notebooks use `/content/drive/MyDrive/kv_cache_dissertation_fixed_v2`. The local notebooks use `~/Downloads/kv_cache_dissertation_fixed_v2_local`. Transfer the required outputs from Notebooks 3 and 5 to Drive before aggregation. The [experiment archive](kv_cache_dissertation_fixed_v2/) preserves the original directory structure.
 
