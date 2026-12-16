@@ -1,4 +1,0 @@
-model,expected_oracle_decisions,completed_oracle_decisions,actual_state_policy_label_accuracy,hit_latency_policy_label_accuracy,primary_sensitivity_label_agreement,analysis_scope
-HistGradientBoosting,352,352,0.6392045454545454,0.6392045454545454,1.0,supplementary_expanded_wildchat
-Multinomial Logistic Regression,352,352,0.6477272727272727,0.6477272727272727,1.0,supplementary_expanded_wildchat
-Random Forest,352,352,0.6590909090909091,0.6590909090909091,1.0,supplementary_expanded_wildchat

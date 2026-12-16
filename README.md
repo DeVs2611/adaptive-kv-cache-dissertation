@@ -6,7 +6,7 @@ I received a **Distinction** for this dissertation.
 
 **Dev Srivastava** · Department of Computer Science · Supervised by Professor Florin Ciucu
 
-[Read the final report (PDF)](Dev_Srivastava_Dissertation.pdf) · [Explore the results](kv_cache_dissertation_fixed_v2/04_final/tables/) · [Reproduce the experiments](REPRODUCIBILITY.md)
+[Read the final report (PDF)](Dev_Srivastava_Dissertation.pdf) · [Primary results](#primary-results) · [Reproduce the experiments](REPRODUCIBILITY.md)
 
 ## Can a cache learn when to change its eviction policy?
 
@@ -33,7 +33,7 @@ The rule-based controller starts with FIFO and reviews windows of up to 100 requ
 
 To evaluate a recommendation, I copied the live cache immediately before the decision. Each candidate policy then replayed the same next 25 requests from its own copy. This gave me a local hindsight benchmark for the exact state the controller faced. Only the benchmark could look ahead.
 
-[Explore the decision-level results](kv_cache_dissertation_fixed_v2/04_final/tables/actual_state_online_oracle_summary_v2.csv)
+[See how Notebook 3 evaluates each decision](Notebooks/Notebook_3.ipynb)
 
 ## Primary results
 
@@ -51,11 +51,9 @@ Within each stream and capacity, I ranked the nine methods on four measures. A h
 | Fixed FIFO | 22.375 | 30.10% |
 | Fixed H2O-inspired | 35.167 | 22.43% |
 
-![Mean balanced rank of the nine methods across the primary experiments](kv_cache_dissertation_fixed_v2/04_final/figures/01_primary_method_ranking_v2.png)
-
 The two leading methods illustrate why the choice of metric matters. Ranks capture where a method places in each condition, but discard the size of the gap. Utility recorded more hits on average even though boosting narrowly led on mean rank. Several measures also depend on the same cache misses. Using only hit ratio and latency preserved the top two positions.
 
-[Per-run results](kv_cache_dissertation_fixed_v2/04_final/tables/final_comparative_results_v2.csv) · [Method averages](kv_cache_dissertation_fixed_v2/04_final/tables/primary_method_summary_v2.csv) · [Hit and latency comparison](kv_cache_dissertation_fixed_v2/04_final/tables/hit_latency_sensitivity_method_summary_v2.csv)
+[See how Notebook 4 calculates the rankings](Notebooks/Notebook_4.ipynb)
 
 ### Why I ran a second WildChat experiment
 
@@ -63,7 +61,7 @@ The 75-request primary WildChat stream ended before the learned controllers fini
 
 Logistic regression won at 500 blocks. LRU won at 1,000, 1,500 and 2,000 blocks, earning the best overall mean rank of 7.000 in this separate comparison. I kept these results separate from the primary ranking.
 
-[Read the supplementary WildChat analysis](kv_cache_dissertation_fixed_v2/04_final/wildchat_expanded_supplementary/WILDCHAT_EXPANDED_REPORT_SUMMARY.md)
+[Explore the extended WildChat experiment in Notebook 5](Notebooks/Notebook_5.ipynb)
 
 ### What the results can tell us
 
@@ -73,14 +71,14 @@ The same streams appear at several capacities, so the 24 conditions are statisti
 
 ## Running the experiments
 
-Clone the repository to get the [five notebooks](Notebooks/), prepared streams, model checkpoints and saved outputs.
+Clone the repository to get the [five notebooks](Notebooks/), the [final report](Dev_Srivastava_Dissertation.pdf) and the [execution guide](REPRODUCIBILITY.md).
 
 ```bash
 git clone https://github.com/DeVs2611/adaptive-kv-cache-dissertation.git
 cd adaptive-kv-cache-dissertation
 ```
 
-For a quick review, open the [saved tables and figures](kv_cache_dissertation_fixed_v2/04_final/) and [validation checks](kv_cache_dissertation_fixed_v2/04_final/tables/final_validation_checks_v2.csv). No training is needed to inspect them.
+The [final report](Dev_Srivastava_Dissertation.pdf) includes the results, figures and analysis. To regenerate the prepared streams, model checkpoints and CSV tables, run the notebooks in the order below.
 
 For a fresh run, follow the [execution guide](REPRODUCIBILITY.md) for dependencies, dataset access, folder paths and checkpoint transfers. The simulations run on CPU. **Run Notebook 4 last.**
 
@@ -92,10 +90,10 @@ For a fresh run, follow the [execution guide](REPRODUCIBILITY.md) for dependenci
 | [5 · Extended WildChat](Notebooks/Notebook_5.ipynb) | Local Jupyter | Reuse the frozen models from Notebook 3 on the longer sequence |
 | [4 · Reporting](Notebooks/Notebook_4.ipynb) | Google Colab | Check the collected outputs, calculate rankings and generate report figures |
 
-The Colab notebooks use `/content/drive/MyDrive/kv_cache_dissertation_fixed_v2`. The local notebooks use `~/Downloads/kv_cache_dissertation_fixed_v2_local`. Transfer the required outputs from Notebooks 3 and 5 to Drive before aggregation. The [experiment archive](kv_cache_dissertation_fixed_v2/) preserves the original directory structure.
+The [execution guide](REPRODUCIBILITY.md#storage-layout) describes where the notebooks write files locally and in Google Drive. Transfer the required outputs from Notebooks 3 and 5 to Drive before running Notebook 4.
 
 ## Final report and citation
 
-The final report is [Dev_Srivastava_Dissertation.pdf](Dev_Srivastava_Dissertation.pdf). Its primary results agree with Notebook 4 and the saved CSV tables.
+The final report is [Dev_Srivastava_Dissertation.pdf](Dev_Srivastava_Dissertation.pdf).
 
 > Srivastava, Dev (2026). *Adaptive KV-Cache Policy Selection for Conversational Large Language Model Workloads*. MSc Computer Science dissertation, Department of Computer Science, University of Warwick.

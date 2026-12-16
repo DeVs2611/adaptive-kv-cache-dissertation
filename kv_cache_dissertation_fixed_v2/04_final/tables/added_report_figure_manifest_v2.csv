@@ -1,4 +1,0 @@
-figure_name,source_scope,source_dataframe,output_path
-Fixed-policy performance by capacity,primary_24_condition,fixed,/content/drive/MyDrive/kv_cache_dissertation_fixed_v2/04_final/figures/fixed_policy_performance_by_capacity_v2.png
-Rule-controller behaviour,primary_24_condition,rule_windows,/content/drive/MyDrive/kv_cache_dissertation_fixed_v2/04_final/figures/rule_controller_behaviour_v2.png
-Adaptive regret,primary_24_condition,final_comparison and fixed,/content/drive/MyDrive/kv_cache_dissertation_fixed_v2/04_final/figures/adaptive_regret_primary_v2.png

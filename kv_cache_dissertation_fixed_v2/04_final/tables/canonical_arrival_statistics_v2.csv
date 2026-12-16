@@ -1,4 +1,0 @@
-workload,interval_count,zero_interval_count,mean_inter_arrival_seconds,median_inter_arrival_seconds,standard_deviation,coefficient_of_variation,burstiness_index,arrival_classification,observation_unit
-OASST1,149,95,123.53677792037094,0.0,305.201230098474,2.4705293050074526,0.42371902835849845,bursty,simulator replay-request inter-arrival intervals derived from source timestamps
-WildChat,74,52,9.135135135135135,0.0,23.9384623877211,2.6204825690700613,0.44758745226780366,bursty,simulator replay-request inter-arrival intervals derived from source timestamps
-Zipf,2997,0,1.404099008409563,0.9989403444545815,1.3934415963285423,0.9924097859074108,-0.003809564752329478,Poisson-like,simulator replay-request inter-arrival intervals derived from source timestamps
