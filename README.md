@@ -37,6 +37,8 @@ To evaluate a recommendation, I copied the live cache immediately before the dec
 
 ## Primary results
 
+**The results are saved in the notebooks.** Open [Notebook 4](Notebooks/Notebook_4.ipynb) to view the final rankings, tables and figures, or [Notebook 5](Notebooks/Notebook_5.ipynb) for the extended WildChat results. You can review the saved outputs without downloading a separate archive or running any code.
+
 Within each stream and capacity, I ranked the nine methods on four measures. A higher hit ratio was better, while lower simulated latency, recomputation rate and capacity-normalised churn were better. I summed the four ranks and averaged those sums over the 24 conditions. **Lower mean rank is better.**
 
 | Method | Mean balanced rank | Mean hit ratio |
@@ -53,8 +55,6 @@ Within each stream and capacity, I ranked the nine methods on four measures. A h
 
 The two leading methods illustrate why the choice of metric matters. Ranks capture where a method places in each condition, but discard the size of the gap. Utility recorded more hits on average even though boosting narrowly led on mean rank. Several measures also depend on the same cache misses. Using only hit ratio and latency preserved the top two positions.
 
-[See how Notebook 4 calculates the rankings](Notebooks/Notebook_4.ipynb)
-
 ### Why I ran a second WildChat experiment
 
 The 75-request primary WildChat stream ended before the learned controllers finished warming up. To observe their decisions, I replayed 1,000 additional requests with the trained models frozen. The requests were distinct from the original set, although one conversation appeared in both sets.
@@ -69,7 +69,7 @@ The simulator estimates the cost of cache behaviour. Measuring production infere
 
 The same streams appear at several capacities, so the 24 conditions are statistically dependent. The short conversational traces also limit generalisation. I interpret the narrow rank difference as evidence for testing adaptation against a strong fixed baseline on the intended workload.
 
-## Running the experiments
+## Optional rerun
 
 Clone the repository to get the [five notebooks](Notebooks/), the [final report](Dev_Srivastava_Dissertation.pdf) and the [execution guide](REPRODUCIBILITY.md).
 
@@ -77,8 +77,6 @@ Clone the repository to get the [five notebooks](Notebooks/), the [final report]
 git clone https://github.com/DeVs2611/adaptive-kv-cache-dissertation.git
 cd adaptive-kv-cache-dissertation
 ```
-
-The [final report](Dev_Srivastava_Dissertation.pdf) includes the results, figures and analysis. To regenerate the prepared streams, model checkpoints and CSV tables, run the notebooks in the order below.
 
 For a fresh run, follow the [execution guide](REPRODUCIBILITY.md) for dependencies, dataset access, folder paths and checkpoint transfers. The simulations run on CPU. **Run Notebook 4 last.**
 
