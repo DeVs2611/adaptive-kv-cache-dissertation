@@ -6,7 +6,7 @@ I received a **Distinction** for this dissertation.
 
 **Dev Srivastava** · Department of Computer Science · Supervised by Professor Florin Ciucu
 
-[Read the final dissertation (PDF)](Dev_Srivastava_Dissertation.pdf) · [Explore the results](kv_cache_dissertation_fixed_v2/04_final/tables/) · [Browse the experiment archive](kv_cache_dissertation_fixed_v2/)
+[Read my dissertation (PDF)](Dev_Srivastava_Dissertation.pdf) · [Explore the results](kv_cache_dissertation_fixed_v2/04_final/tables/) · [Reproduce the experiments](REPRODUCIBILITY.md)
 
 ## Can a cache learn when to change its eviction policy?
 
@@ -71,19 +71,31 @@ The simulator estimates the cost of cache behaviour. Measuring production infere
 
 The same streams appear at several capacities, so the 24 conditions are statistically dependent. The short conversational traces also limit generalisation. I interpret the narrow rank difference as evidence for testing adaptation against a strong fixed baseline on the intended workload.
 
-## Exploring the experiment archive
+## Running the experiments
 
-Start with the [summary table](kv_cache_dissertation_fixed_v2/04_final/tables/primary_method_summary_v2.csv) to compare all nine methods. To see how a particular workload affects the ranking, open the [individual runs](kv_cache_dissertation_fixed_v2/04_final/tables/final_comparative_results_v2.csv) and filter by `stream_id` and `capacity`. Each pair gives nine rows, one for each method.
+Clone the repository to get the notebooks, prepared streams, model checkpoints and saved outputs.
 
-| Folder | Contents |
-|---|---|
-| [Canonical streams](kv_cache_dissertation_fixed_v2/canonical_streams/) | Prepared request sequences used to compare policies under the same conditions |
-| [Fixed policies](kv_cache_dissertation_fixed_v2/01_fixed/) | Baseline runs, configuration and figures |
-| [Rule controller](kv_cache_dissertation_fixed_v2/02_rule/) | Policy decisions and timing measurements |
-| [Learned controllers](kv_cache_dissertation_fixed_v2/03_ml/) | Training features, validation metrics, controller decisions and hindsight comparisons |
-| [Final analysis](kv_cache_dissertation_fixed_v2/04_final/) | Ranking tables, figures, [validation checks](kv_cache_dissertation_fixed_v2/04_final/tables/final_validation_checks_v2.csv) and supplementary analysis |
-| [Extended WildChat](kv_cache_dissertation_fixed_v2/05_wildchat_expanded/) | The separate 1,000-request evaluation and its saved results |
+```bash
+git clone https://github.com/DeVs2611/adaptive-kv-cache-dissertation.git
+cd adaptive-kv-cache-dissertation
+```
 
-## Cite my dissertation
+For a quick review, open the [saved tables and figures](kv_cache_dissertation_fixed_v2/04_final/) and [validation checks](kv_cache_dissertation_fixed_v2/04_final/tables/final_validation_checks_v2.csv). No training is needed to inspect them.
 
-> Srivastava, Dev (2026). [*Adaptive KV-Cache Policy Selection for Conversational Large Language Model Workloads*](Dev_Srivastava_Dissertation.pdf). MSc Computer Science dissertation, Department of Computer Science, University of Warwick.
+For a fresh run, follow the [execution guide](REPRODUCIBILITY.md) for dependencies, dataset access, folder paths and checkpoint transfers. The simulations run on CPU. **Run Notebook 4 last.**
+
+| Notebook | Environment | Purpose |
+|---|---|---|
+| [1 · Fixed policies](Notebook_1.ipynb) | Google Colab | Build the request streams and evaluate the fixed baselines |
+| [2 · Rule controller](Notebook_2.ipynb) | Google Colab | Replay the rule controller and record switches and timing |
+| [3 · Learned controllers](Notebook_3.ipynb) | Local Jupyter | Generate features, train models and compare decisions with hindsight |
+| [5 · Extended WildChat](Notebook_5.ipynb) | Local Jupyter | Reuse the frozen models from Notebook 3 on the longer sequence |
+| [4 · Reporting](Notebook_4.ipynb) | Google Colab | Check the collected outputs, calculate rankings and generate report figures |
+
+The Colab notebooks use `/content/drive/MyDrive/kv_cache_dissertation_fixed_v2`. The local notebooks use `~/Downloads/kv_cache_dissertation_fixed_v2_local`. Transfer the required outputs from Notebooks 3 and 5 to Drive before aggregation. The [experiment archive](kv_cache_dissertation_fixed_v2/) preserves the original directory structure.
+
+## Dissertation versions and citation
+
+Use the [83-page dissertation](Dev_Srivastava_Dissertation.pdf) for citation. Its primary results agree with Notebook 4 and the saved CSV tables. The [82-page report PDF](report/main.pdf) contains some different ranks, including 13.875 for histogram gradient boosting. Both PDFs are available for comparison.
+
+> Srivastava, Dev (2026). *Adaptive KV-Cache Policy Selection for Conversational Large Language Model Workloads*. MSc Computer Science dissertation, Department of Computer Science, University of Warwick.
