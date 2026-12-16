@@ -1,0 +1,4 @@
+model,reference_count,primary_correct,hit_latency_correct,primary_accuracy,hit_latency_accuracy
+HistGradientBoosting,1192,588,590,0.49328859060402686,0.4949664429530201
+Multinomial Logistic Regression,1192,502,501,0.4211409395973154,0.4203020134228188
+Random Forest,1192,523,522,0.438758389261745,0.43791946308724833

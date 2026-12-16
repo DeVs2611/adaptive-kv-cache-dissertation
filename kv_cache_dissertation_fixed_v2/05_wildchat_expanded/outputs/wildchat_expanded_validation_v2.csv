@@ -1,0 +1,17 @@
+check,passed
+exact expanded stream length,True
+request-level overlap is zero,True
+three frozen models,True
+Notebook 3 model files unchanged,True
+69 predictors retained,True
+20 fixed-policy conditions,True
+12 ML operational conditions,True
+12 oracle coverage rows,True
+no duplicated ML conditions,True
+oracle coverage complete,True
+all comparison metrics finite,True
+all expected outputs exist,True
+all four figures exist,True
+core tests remain passed,True
+feature tests remain passed,True
+oracle resume tests remain passed,True

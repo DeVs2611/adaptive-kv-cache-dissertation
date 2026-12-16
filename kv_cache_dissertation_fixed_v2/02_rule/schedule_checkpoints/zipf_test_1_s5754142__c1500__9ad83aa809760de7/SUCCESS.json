@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "files": {
+    "decisions": "decisions.csv",
+    "summary": "summary.csv"
+  },
+  "metadata": {
+    "capacity": 1500,
+    "central_seed": 5754121,
+    "config_signature": "b889307a4d25a0fce916e0ad50c0291bc2b718ab3d823022e13c6f864aa0dc05",
+    "core_version": "standalone_kv_cache_core_v2_1",
+    "execution_mode": "normal",
+    "metric_version": "capacity_churn_v2",
+    "objective_version": "balanced_rank_primary_v2",
+    "pipeline_version": "technical_review_v2",
+    "request_signature": "b6c9b77b64bb6bec62c4d02750c62890d4e79567ee8ab1595c7458ac0bffe2d2",
+    "seed": 5754121,
+    "simulator_version": "access_order_lru_keyed_importance_original_hit_updates_v2_1",
+    "stream_id": "zipf_test_1_s5754142",
+    "task_key": "zipf_test_1_s5754142__c1500",
+    "task_kind": "fifo100_utility_schedule_condition",
+    "task_signature": "9ad83aa809760de76e7055b0fc42d802ce436a85e9712836b83d1eac2d371093",
+    "workload": "Zipf",
+    "workload_version": "branch_aware_prefix_v2"
+  }
+}

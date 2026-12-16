@@ -1,0 +1,7 @@
+stream_id,stages,request_counts,request_signatures
+oasst1_test,3,1,1
+phase_change_test,3,1,1
+wildchat_test,3,1,1
+zipf_test_0_s5754141,3,1,1
+zipf_test_1_s5754142,3,1,1
+zipf_test_2_s5754143,3,1,1
