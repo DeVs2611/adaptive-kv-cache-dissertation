@@ -6,7 +6,7 @@ I received a **Distinction** for this dissertation.
 
 **Dev Srivastava** · Department of Computer Science · Supervised by Professor Florin Ciucu
 
-[Read my dissertation (PDF)](Dev_Srivastava_Dissertation.pdf) · [Explore the results](kv_cache_dissertation_fixed_v2/04_final/tables/) · [Reproduce the experiments](REPRODUCIBILITY.md)
+[Read the final report (PDF)](Dev_Srivastava_Dissertation.pdf) · [Explore the results](kv_cache_dissertation_fixed_v2/04_final/tables/) · [Reproduce the experiments](REPRODUCIBILITY.md)
 
 ## Can a cache learn when to change its eviction policy?
 
@@ -94,8 +94,8 @@ For a fresh run, follow the [execution guide](REPRODUCIBILITY.md) for dependenci
 
 The Colab notebooks use `/content/drive/MyDrive/kv_cache_dissertation_fixed_v2`. The local notebooks use `~/Downloads/kv_cache_dissertation_fixed_v2_local`. Transfer the required outputs from Notebooks 3 and 5 to Drive before aggregation. The [experiment archive](kv_cache_dissertation_fixed_v2/) preserves the original directory structure.
 
-## Dissertation versions and citation
+## Final report and citation
 
-Use the [83-page dissertation](Dev_Srivastava_Dissertation.pdf) for citation. Its primary results agree with Notebook 4 and the saved CSV tables. The [82-page report PDF](report/main.pdf) contains some different ranks, including 13.875 for histogram gradient boosting. Both PDFs are available for comparison.
+The final report is [Dev_Srivastava_Dissertation.pdf](Dev_Srivastava_Dissertation.pdf). Its primary results agree with Notebook 4 and the saved CSV tables.
 
 > Srivastava, Dev (2026). *Adaptive KV-Cache Policy Selection for Conversational Large Language Model Workloads*. MSc Computer Science dissertation, Department of Computer Science, University of Warwick.
