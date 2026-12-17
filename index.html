@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#faf9ff"><link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script src="runs.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="comparison.css"><script defer src="comparison.js"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -45,6 +46,45 @@
 <article><i data-icon="switch"></i><h3>Choose what to evict</h3><p>Five fixed policies faced four adaptive controllers. The learned controllers used 69 features to review their choice every 10 requests after a 100-request warm-up.</p></article>
 <article><i data-icon="chart"></i><h3>Check against hindsight</h3><p>I copied the cache before each eligible decision and replayed the next 25 requests under each policy. Only the benchmark could see those future requests.</p></article>
 </div></div>
+</section>
+<section id="comparison" class="wrap reveal" aria-labelledby="compare-title">
+ <div class="label">Interactive comparison</div>
+ <h2 id="compare-title">One policy or <em>a choice of five?</em></h2>
+ <p class="lead">A fixed policy uses the same rule for every eviction. An adaptive controller reviews the workload and can switch between those five rules. Switching preserves the cached blocks and their access histories.</p>
+ <div class="panel comparison-box">
+  <div class="compare-options">
+   <div class="fixed-choice">
+    <h3><i data-icon="layers"></i>5 fixed policies</h3>
+    <div class="choices" role="group" aria-label="Choose a fixed policy"></div>
+    <p class="definition" aria-live="polite"></p>
+   </div>
+   <div class="adaptive-choice">
+    <h3><i data-icon="switch"></i>4 adaptive controllers</h3>
+    <div class="choices" role="group" aria-label="Choose an adaptive controller"></div>
+    <p class="definition" aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="replay">
+   <div class="replay-heading">
+    <h3>Policy in use <span>· Recorded replay</span></h3>
+    <select aria-label="Recorded experiment" id="example">
+     <option value="0">Zipf · 500 blocks</option>
+     <option value="1">Phase change · 1,000 blocks</option>
+    </select>
+   </div>
+   <div class="lanes">
+    <div class="lane fixed-choice"><div class="laneTitle">Fixed <strong></strong></div><div class="timeline"></div></div>
+    <div class="lane adaptive-choice"><div class="laneTitle">Adaptive <strong></strong></div><div class="timeline"></div></div>
+   </div>
+   <div class="replay-controls">
+    <button class="btn primary" id="playComparison">Play</button>
+    <input type="range" id="position" min="1" step="1" aria-label="Request in recorded comparison">
+    <output for="position" id="readout"></output>
+   </div>
+   <p id="takeaway"></p>
+  </div>
+ </div>
+ <small>Each strip covers the same request stream. Select a method, then press play or drag the slider. The boundaries come from the <a data-repo="blob/main/results-and-figures/02_rule/outputs/rule_controller_decisions_v2.csv">rule</a> and <a data-repo="blob/main/results-and-figures/03_ml/ml_controller_decisions_v2.csv">machine learning</a> decision logs.</small>
 </section>
 <section class="tint" id="simulator"><div class="wrap block reveal">
 <div class="label">02 &nbsp; / &nbsp; Interactive simulator</div><h2>Which block <em>goes next?</em></h2>
