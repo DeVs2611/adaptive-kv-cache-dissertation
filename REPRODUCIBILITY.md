@@ -7,6 +7,8 @@
 **Dev Srivastava**  
 **September 2026**
 
+**Rerunning the experiments is optional.** All results are already saved in the [five notebooks](Notebooks/). You can review them without running any code.
+
 This document explains how to reproduce the computational artefacts used in the dissertation. It records the execution platforms, fixed paths, data sources, checkpoint structure, transfer steps, expected outputs and validation conditions implemented by the five final notebooks. It does not require any change to notebook code or configuration.
 
 ## Execution Architecture
