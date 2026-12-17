@@ -256,7 +256,7 @@ function frame(){
  pending=false
  const y=scrollY,h=innerHeight,motion=!reduce.matches
  drawScene(y,motion)
- const active=y>=pageLength-4?4:Math.max(0,sectionsY.findLastIndex(t=>t<=y+Math.min(h*.35,260)))
+ const active=y>=pageLength-4?headers.length-1:Math.max(0,sectionsY.findLastIndex(t=>t<=y+Math.min(h*.35,260)))
  headers.forEach((a,i)=>a.classList.toggle('current',i===active))
  progress.style.transform='scaleX('+clamp(y/pageLength)+')'
  const k=motion&&!paused?clamp((y-Math.max(0,hero.offsetHeight-innerHeight))/hero.offsetHeight):0
