@@ -7,7 +7,7 @@
 **Dev Srivastava**  
 **September 2026**
 
-**Rerunning the experiments is optional.** All results are already saved in the [five notebooks](Notebooks/). You can review them without running any code.
+**Rerunning the experiments is optional.** All results are already saved in the [five notebooks](Notebooks/). You can also browse the [saved results and figures](results-and-figures/) without running any code.
 
 This document explains how to reproduce the computational artefacts used in the dissertation. It records the execution platforms, fixed paths, data sources, checkpoint structure, transfer steps, expected outputs and validation conditions implemented by the five final notebooks. It does not require any change to notebook code or configuration.
 
@@ -130,6 +130,10 @@ When no validated canonical checkpoint is available, the notebooks stream data f
 Internet and DNS access to `huggingface.co` are required for a first build. A Hugging Face token is optional but can reduce unauthenticated rate-limit warnings. Existing validated canonical CSVs are reused without downloading the datasets again.
 
 ## Storage Layout
+
+The [results-and-figures folder](results-and-figures/) contains a snapshot of the experiment outputs. To check the reported rankings, compare the [216 individual runs](results-and-figures/04_final/tables/final_comparative_results_v2.csv) with the [nine method averages](results-and-figures/04_final/tables/primary_method_summary_v2.csv). The [extended WildChat results](results-and-figures/04_final/wildchat_expanded_supplementary/) are separate from this comparison.
+
+For a fresh run, keep the working paths shown below. The notebooks write to Google Drive and your local Downloads folder. You can leave the repository copy in place.
 
 ### Google Drive
 
@@ -587,7 +591,7 @@ Notebook 4 requires these Notebook 5 outputs:
 
 ## Final Outputs
 
-Notebook 4 writes primary report artefacts to `04_final/tables/` and `04_final/figures/`.
+Notebook 4 writes the primary results to `04_final/tables/` and `04_final/figures/` in Google Drive. The repository includes the [saved tables](results-and-figures/04_final/tables/), [figures](results-and-figures/04_final/figures/) and [validation checks](results-and-figures/04_final/tables/final_validation_checks_v2.csv).
 
 Principal primary tables include:
 

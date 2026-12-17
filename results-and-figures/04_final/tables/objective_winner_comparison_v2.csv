@@ -1,0 +1,25 @@
+stream_id,workload,capacity,primary_winner,hit_latency_winner,winner_agreement
+zipf_test_0_s5754141,Zipf,500,Fixed: LFU,Fixed: LFU,True
+zipf_test_0_s5754141,Zipf,1000,Fixed: LFU,Fixed: LFU,True
+zipf_test_0_s5754141,Zipf,1500,Fixed: LFU,Fixed: LFU,True
+zipf_test_0_s5754141,Zipf,2000,Fixed: LFU,Fixed: LFU,True
+zipf_test_1_s5754142,Zipf,500,Fixed: Utility,Fixed: Utility,True
+zipf_test_1_s5754142,Zipf,1000,Fixed: Utility,Fixed: Utility,True
+zipf_test_1_s5754142,Zipf,1500,Fixed: Utility,Fixed: Utility,True
+zipf_test_1_s5754142,Zipf,2000,Fixed: Utility,Fixed: Utility,True
+zipf_test_2_s5754143,Zipf,500,Fixed: LFU,Fixed: LFU,True
+zipf_test_2_s5754143,Zipf,1000,Fixed: LFU,Fixed: LFU,True
+zipf_test_2_s5754143,Zipf,1500,Fixed: LFU,Fixed: LFU,True
+zipf_test_2_s5754143,Zipf,2000,Fixed: LFU,Fixed: LFU,True
+oasst1_test,OASST1,500,Fixed: FIFO,Fixed: FIFO,True
+oasst1_test,OASST1,1000,Fixed: LRU,Fixed: LRU,True
+oasst1_test,OASST1,1500,Fixed: LFU,Fixed: LFU,True
+oasst1_test,OASST1,2000,Fixed: FIFO,Fixed: FIFO,True
+wildchat_test,WildChat,500,Fixed: Utility,Fixed: Utility,True
+wildchat_test,WildChat,1000,Fixed: Utility,Fixed: Utility,True
+wildchat_test,WildChat,1500,Fixed: LRU,Fixed: LRU,True
+wildchat_test,WildChat,2000,HistGradientBoosting Controller,HistGradientBoosting Controller,True
+phase_change_test,phase_change,500,Rule Controller,Rule Controller,True
+phase_change_test,phase_change,1000,Fixed: LRU,Fixed: LRU,True
+phase_change_test,phase_change,1500,Fixed: LRU,Fixed: LRU,True
+phase_change_test,phase_change,2000,HistGradientBoosting Controller,HistGradientBoosting Controller,True

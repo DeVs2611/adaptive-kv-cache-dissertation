@@ -1,0 +1,28 @@
+{
+  "complete": true,
+  "files": {
+    "decisions": "decisions.csv",
+    "summary": "summary.csv",
+    "timing": "timing.csv",
+    "windows": "windows.csv"
+  },
+  "metadata": {
+    "capacity": 1000,
+    "central_seed": 5754121,
+    "config_signature": "b889307a4d25a0fce916e0ad50c0291bc2b718ab3d823022e13c6f864aa0dc05",
+    "core_version": "standalone_kv_cache_core_v2_1",
+    "execution_mode": "normal",
+    "metric_version": "capacity_churn_v2",
+    "objective_version": "balanced_rank_primary_v2",
+    "pipeline_version": "technical_review_v2",
+    "request_signature": "5e6f52124f3c0d8e51dad2ddea636b2e6da009e776b574e08d5ed4a52c663a57",
+    "seed": 5754121,
+    "simulator_version": "access_order_lru_keyed_importance_original_hit_updates_v2_1",
+    "stream_id": "oasst1_test",
+    "task_key": "oasst1_test__c1000",
+    "task_kind": "rule_controller_condition",
+    "task_signature": "6374c7112e2ea07f14fd976c96c601fc348f1a2d2568b89dd148222245779b31",
+    "workload": "OASST1",
+    "workload_version": "branch_aware_prefix_v2"
+  }
+}

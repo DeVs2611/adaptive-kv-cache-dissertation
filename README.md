@@ -6,7 +6,7 @@ I received a **Distinction** for this dissertation.
 
 **Dev Srivastava** · Department of Computer Science · Supervised by Professor Florin Ciucu
 
-[Read the final report (PDF)](Dev_Srivastava_Dissertation.pdf) · [Primary results](#primary-results) · [Reproduce the experiments](REPRODUCIBILITY.md)
+[Read the final report (PDF)](Dev_Srivastava_Dissertation.pdf) · [Primary results](#primary-results) · [Results and figures](results-and-figures/) · [Reproduce the experiments](REPRODUCIBILITY.md)
 
 ## Can a cache learn when to change its eviction policy?
 
@@ -37,7 +37,7 @@ To evaluate a recommendation, I copied the live cache immediately before the dec
 
 ## Primary results
 
-**The results are saved in the notebooks.** Open [Notebook 4](Notebooks/Notebook_4.ipynb) to view the final rankings, tables and figures, or [Notebook 5](Notebooks/Notebook_5.ipynb) for the extended WildChat results. You can review the saved outputs without downloading a separate archive or running any code.
+**The results are saved in the notebooks.** Open [Notebook 4](Notebooks/Notebook_4.ipynb) to view the final rankings, tables and figures, or [Notebook 5](Notebooks/Notebook_5.ipynb) for the extended WildChat results. You can also browse the [tables](results-and-figures/04_final/tables/) and [figures](results-and-figures/04_final/figures/) directly without running any code.
 
 Within each stream and capacity, I ranked the nine methods on four measures. A higher hit ratio was better, while lower simulated latency, recomputation rate and capacity-normalised churn were better. I summed the four ranks and averaged those sums over the 24 conditions. **Lower mean rank is better.**
 
@@ -53,6 +53,10 @@ Within each stream and capacity, I ranked the nine methods on four measures. A h
 | Fixed FIFO | 22.375 | 30.10% |
 | Fixed H2O-inspired | 35.167 | 22.43% |
 
+![Mean balanced rank for each of the nine methods across 24 conditions. Lower is better.](results-and-figures/04_final/figures/01_primary_method_ranking_v2.png)
+
+[Method averages](results-and-figures/04_final/tables/primary_method_summary_v2.csv) · [All 216 runs](results-and-figures/04_final/tables/final_comparative_results_v2.csv) · [Hit ratio and latency rankings](results-and-figures/04_final/tables/hit_latency_sensitivity_method_summary_v2.csv)
+
 The two leading methods illustrate why the choice of metric matters. Ranks capture where a method places in each condition, but discard the size of the gap. Utility recorded more hits on average even though boosting narrowly led on mean rank. Several measures also depend on the same cache misses. Using only hit ratio and latency preserved the top two positions.
 
 ### Why I ran a second WildChat experiment
@@ -61,7 +65,7 @@ The 75-request primary WildChat stream ended before the learned controllers fini
 
 Logistic regression won at 500 blocks. LRU won at 1,000, 1,500 and 2,000 blocks, earning the best overall mean rank of 7.000 in this separate comparison. I kept these results separate from the primary ranking.
 
-[Explore the extended WildChat experiment in Notebook 5](Notebooks/Notebook_5.ipynb)
+[Read the WildChat results](results-and-figures/04_final/wildchat_expanded_supplementary/WILDCHAT_EXPANDED_REPORT_SUMMARY.md) · [Explore the extended WildChat experiment in Notebook 5](Notebooks/Notebook_5.ipynb)
 
 ### What the results can tell us
 
@@ -71,7 +75,7 @@ The same streams appear at several capacities, so the 24 conditions are statisti
 
 ## Optional rerun
 
-Clone the repository to get the [five notebooks](Notebooks/), the [final report](Dev_Srivastava_Dissertation.pdf) and the [execution guide](REPRODUCIBILITY.md).
+Clone the repository to get the [five notebooks](Notebooks/), [saved results and figures](results-and-figures/), the [final report](Dev_Srivastava_Dissertation.pdf) and the [execution guide](REPRODUCIBILITY.md).
 
 ```bash
 git clone https://github.com/DeVs2611/adaptive-kv-cache-dissertation.git

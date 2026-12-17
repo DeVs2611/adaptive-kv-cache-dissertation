@@ -1,0 +1,9 @@
+real_dataset,capacity,number_of_common_policies,zipf_best_policy,real_best_policy,top1_agreement,top3_overlap_count,spearman_rho,spearman_p_value,kendall_tau,kendall_p_value,final_tie_method
+OASST1,500,5,LFU,FIFO,False,2,0.051298917604257706,0.9347128481082341,-0.10540925533894598,0.8005421074231263,average_with_1e-12_equivalence
+OASST1,1000,5,Utility,LRU,False,2,0.19999999999999998,0.747060078104662,0.19999999999999998,0.8166666666666667,average_with_1e-12_equivalence
+OASST1,1500,5,LFU,LFU,True,2,0.6155870112510925,0.2689977701158222,0.5270462766947298,0.206507295485425,average_with_1e-12_equivalence
+OASST1,2000,5,Utility,FIFO,False,2,0.22360679774997894,0.7176856442107861,0.11952286093343936,0.7815112949987133,average_with_1e-12_equivalence
+WildChat,500,5,LFU,Utility,False,2,-0.09999999999999999,0.8728885715695383,0.0,1.0,average_with_1e-12_equivalence
+WildChat,1000,5,Utility,Utility,True,2,0.3,0.6238376647810728,0.19999999999999998,0.8166666666666667,average_with_1e-12_equivalence
+WildChat,1500,5,LFU,LRU,False,2,0.09999999999999999,0.8728885715695383,0.0,1.0,average_with_1e-12_equivalence
+WildChat,2000,5,Utility,FIFO,False,2,0.22360679774997894,0.7176856442107861,0.11952286093343936,0.7815112949987133,average_with_1e-12_equivalence

@@ -1,0 +1,10 @@
+method,conditions,mean_hit_latency_rank,median_hit_latency_rank
+HistGradientBoosting Controller,24,6.958333333333333,8.0
+Fixed: Utility,24,7.166666666666667,4.0
+Fixed: LRU,24,8.041666666666666,10.0
+Rule Controller,24,8.5,8.0
+Fixed: LFU,24,8.541666666666666,4.0
+Multinomial Logistic Regression Controller,24,10.875,13.0
+Fixed: FIFO,24,11.166666666666666,13.0
+Random Forest Controller,24,11.166666666666666,13.0
+Fixed: H2O-inspired,24,17.583333333333332,18.0

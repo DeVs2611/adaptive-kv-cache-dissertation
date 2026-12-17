@@ -1,0 +1,39 @@
+{
+  "canonical_request_counts": {
+    "oasst1_test": 150,
+    "oasst1_train": 700,
+    "oasst1_validation": 150,
+    "phase_change_test": 425,
+    "wildchat_test": 75,
+    "wildchat_train": 350,
+    "wildchat_validation": 75,
+    "zipf_test_0_s5754141": 1000,
+    "zipf_test_1_s5754142": 1000,
+    "zipf_test_2_s5754143": 1000,
+    "zipf_train_0_s5754121": 1000,
+    "zipf_train_1_s5754122": 1000,
+    "zipf_train_2_s5754123": 1000,
+    "zipf_train_3_s5754124": 1000,
+    "zipf_train_4_s5754125": 1000,
+    "zipf_validation_0_s5754131": 1000,
+    "zipf_validation_1_s5754132": 1000
+  },
+  "canonical_status": "reused",
+  "config_signature": "b889307a4d25a0fce916e0ad50c0291bc2b718ab3d823022e13c6f864aa0dc05",
+  "core_signature": "8bfaea421ae1d6c1f343261405e19509ad5e2b82fe06050a00c07c5a61fb1742",
+  "final_computed": 120,
+  "final_expected": 120,
+  "final_loaded": 0,
+  "final_rows": 120,
+  "grid_computed": 480,
+  "grid_expected": 480,
+  "grid_loaded": 0,
+  "grid_rows": 480,
+  "output_root": "/content/drive/MyDrive/kv_cache_dissertation_fixed_v2/01_fixed",
+  "rejected_historical_artifacts": 0,
+  "runtime_summary_seconds": {
+    "development_grid": 5207.9077748510035,
+    "held_out_fixed_replay": 5251.716885498012
+  },
+  "skipped_malformed_oasst1_paths": {}
+}

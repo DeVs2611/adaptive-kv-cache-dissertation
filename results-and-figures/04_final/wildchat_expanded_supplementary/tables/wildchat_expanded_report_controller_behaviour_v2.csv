@@ -1,0 +1,4 @@
+model,capacities,total_controller_decisions,total_high_confidence_recommendations,total_policy_switches,mean_decision_time_ms,maximum_decision_time_ms,all_decisions_under_one_second,analysis_scope
+HistGradientBoosting,4,360,256,10,100.0800134238994,286.81337501620874,True,supplementary_expanded_wildchat
+Multinomial Logistic Regression,4,360,203,4,1.6357745026147716,6.361208972521126,True,supplementary_expanded_wildchat
+Random Forest,4,360,172,0,10.149352755171195,33.655833976808935,True,supplementary_expanded_wildchat
