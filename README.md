@@ -1,5 +1,7 @@
 # Adaptive KV-Cache Policy Selection for Conversational Large Language Model Workloads
 
+[![Visit interactive website](https://img.shields.io/badge/Visit_interactive_website-6744DF?style=for-the-badge&logo=githubpages&logoColor=white)](https://devs2611.github.io/adaptive-kv-cache-dissertation/)
+
 **My MSc Computer Science dissertation · University of Warwick · September 2026**
 
 I received a **Distinction** for this dissertation.
