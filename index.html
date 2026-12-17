@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive KV-Cache Policy Selection · Dev Srivastava</title>
+<meta name="description" content="Explore Dev Srivastava’s MSc Computer Science dissertation at the University of Warwick, awarded a Distinction. Simulate cache eviction and compare 216 runs.">
+<meta name="theme-color" content="#faf9ff"><link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="runs.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#overview"><img src="assets/mark.svg" alt="">Dev Srivastava</a>
+<nav aria-label="Sections" id="menu"><a href="#overview" class="current">Overview</a><a href="#method">Methodology</a><a href="#simulator">Simulator</a><a href="#results">Results</a><a href="#report">Report</a></nav>
+<a class="git btn" href="https://github.com/DeVs2611/adaptive-kv-cache-dissertation" target="_blank" rel="noopener"><i data-icon="git"></i>GitHub<i data-icon="ext"></i></a>
+<button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><i data-icon="menu"></i></button>
+</div><div id="progress"></div></header>
+<main>
+<section id="overview">
+<div class="wrap hero">
+<div class="intro">
+<div class="eyebrow"><span class="award"><i data-icon="laurel"></i>Distinction<i data-icon="laurel"></i></span><span class="meta">MSc Dissertation</span></div>
+<h1><span>Adaptive</span> <span class="violet">KV-Cache</span> <span>Policy Selection</span></h1>
+<p class="subtitle">for Conversational Large Language Model Workloads</p>
+<div class="uni"><i data-icon="uni"></i>University of Warwick <b></b> 2026</div>
+<div class="actions"><a class="btn primary" href="Dev_Srivastava_Dissertation.pdf" target="_blank" rel="noopener"><i data-icon="book"></i>Read dissertation<i data-icon="ext"></i></a><a class="btn" href="#results">Explore results<i data-icon="down"></i></a></div>
+</div>
+<div class="visual"><div id="art" aria-hidden="true"></div>
+<div class="figctl"><button id="pause" aria-label="Pause animation" title="Pause animation"><i data-icon="pause"></i></button><span>KV-cache visualisation</span></div></div>
+</div>
+<div class="wrap stats">
+<div><i data-icon="layers"></i><strong>9</strong><span>Methods compared</span></div>
+<div><i data-icon="waves"></i><strong>6</strong><span>Workload streams</span></div>
+<div><i data-icon="chip"></i><strong>4</strong><span>Cache capacities</span></div>
+<div><i data-icon="chart"></i><strong>216</strong><span>Simulation runs</span></div>
+</div>
+</section>
+<section class="block wrap reveal" id="method"><div class="label">01 &nbsp; / &nbsp; Methodology</div>
+<div class="split"><h2>What should a model <em>remember?</em></h2>
+<div><p>When two conversations share an opening prompt, a language model can reuse earlier calculations stored in its key–value cache. Once the cache fills up, every new block forces a choice. Which block can it afford to forget?</p><p>I built a simulator to test whether switching eviction policies as conversations change can beat using one policy throughout.</p></div></div>
+<div class="journey">
+<div class="diagram" aria-hidden="true"><svg id="scene" viewBox="0 0 500 375"></svg><div class="sceneLabel"></div></div>
+<div class="steps">
+<article><i data-icon="waves"></i><h3>Replay the same requests</h3><p>Three synthetic Zipf streams, OpenAssistant, WildChat and a stream with a sudden change in behaviour gave each method the same six tests.</p></article>
+<article><i data-icon="switch"></i><h3>Choose what to evict</h3><p>Five fixed policies faced four adaptive controllers. The learned controllers used 69 features to review their choice every 10 requests after a 100-request warm-up.</p></article>
+<article><i data-icon="chart"></i><h3>Check against hindsight</h3><p>I copied the cache before each eligible decision and replayed the next 25 requests under each policy. Only the benchmark could see those future requests.</p></article>
+</div></div>
+</section>
+<section class="tint" id="simulator"><div class="wrap block reveal">
+<div class="label">02 &nbsp; / &nbsp; Interactive simulator</div><h2>Which block <em>goes next?</em></h2>
+<p class="lead">Try a short sequence of requests. A hit means the block is already in memory. A miss means the cache must load it, making space if necessary.</p>
+<div class="panel sim">
+<div class="controls"><h3>Eviction policy</h3><div id="policies" class="seg"><button aria-pressed="true">LRU</button><button aria-pressed="false">FIFO</button><button aria-pressed="false">LFU</button></div>
+<p id="explain"></p>
+<label for="size">Cache size <output id="sizeOut"></output></label><input type="range" id="size" min="2" max="6" value="3"><div class="ticks"><span>2 blocks</span><span>6 blocks</span></div>
+</div>
+<div class="playground">
+<div class="simtop"><h3>Request stream</h3><span id="counter"></span></div>
+<div id="stream" aria-label="Jump to a request"></div>
+<div class="simtop"><h3>Cache contents</h3><span id="hits"></span></div>
+<div id="slots"></div><p id="notice" role="status"></p>
+<div class="player"><button class="round" id="reset" aria-label="Restart simulation" title="Restart"><i data-icon="reset"></i></button><button id="run" class="btn primary">Play</button><button class="btn" id="step">Step<i data-icon="step"></i></button><input type="range" id="seek" aria-label="Request number" min="0" value="4"></div>
+</div></div>
+<small>Illustrative replay with three classic policies. The study used 500 to 2,000 blocks, with four tokens per block.</small>
+</div></section>
+<section id="results" class="block wrap reveal"><div class="label">03 &nbsp; / &nbsp; Results explorer</div>
+<h2>Does adaptation <em>pay off?</em></h2><p class="lead">Gradient boosting narrowly led on balanced rank. Fixed Utility had the highest average hit ratio. Change the metric, workload or capacity to see when the lead changes.</p>
+<div class="panel explorer">
+<div class="filters">
+<div><label for="workload">Workload</label><select id="workload"><option value="all">All primary streams</option><option value="zipf">Zipf (3 streams)</option><option value="oasst1">OpenAssistant</option><option value="wildchat">WildChat</option><option value="phase_change">Phase change</option><option value="extended">Extended WildChat</option></select></div>
+<div><label for="metric">Metric</label><select id="metric"><option value="3">Balanced rank</option><option value="4">Hit ratio</option><option value="5">Latency proxy</option><option value="6">Cache churn</option></select></div>
+<div><label for="capacity">Cache capacity <output id="capOut">All</output></label><input type="range" min="0" max="4" step="1" value="0" id="capacity"><div class="ticks"><span>All</span><span>500</span><span>1,000</span><span>1,500</span><span>2,000</span></div></div>
+</div>
+<div class="plot"><div class="simtop"><h3 id="measure"></h3><div class="legend"><span>Adaptive</span><span>Fixed</span></div></div>
+<div id="bars"></div>
+<p id="insight" role="status"></p></div>
+</div>
+<details><summary>How to interpret the scores</summary><p>For each stream and capacity I ranked methods by hit ratio, simulated latency, recomputation rate and evictions per unit of cache capacity (churn). The balanced rank adds these four ranks, averaging ties. The chart shows the mean over the selected conditions. A lower sum is better, but it does not tell you the size of a performance gap.</p><p>Latency is a simulation cost, not a hardware timing. Repeated capacities share streams, so comparisons are descriptive. Extended WildChat uses eight methods and a separate ranking.</p></details>
+<details><summary>Why test WildChat twice?</summary><p>The primary WildChat test had just 75 requests, too few for the learned controllers to finish warming up. On 1,000 additional requests, with the models frozen, logistic regression led at 500 blocks and LRU won at the other three capacities.</p><button class="link" id="extended">View extended WildChat results <i data-icon="up"></i></button></details>
+</section>
+<section id="report" class="tint"><div class="block wrap report reveal">
+<div class="coverarea"><a class="cover" href="Dev_Srivastava_Dissertation.pdf" target="_blank" rel="noopener" aria-label="Read dissertation PDF"><span>University of Warwick</span><strong>Adaptive KV-Cache Policy Selection</strong><span>for Conversational Large Language Model Workloads</span><div class="motif"></div><span>Dev Srivastava &nbsp; · &nbsp; 2026</span></a></div>
+<div><div class="label">04 &nbsp; / &nbsp; Final report</div><h2>Read my <em>dissertation.</em></h2>
+<p>I received a <strong>Distinction</strong> for this MSc Computer Science dissertation at the University of Warwick, supervised by Professor Florin Ciucu.</p>
+<p>Read the full methodology, controller design, experimental findings and limitations in the 83-page report.</p>
+<div class="actions"><a class="btn primary" href="Dev_Srivastava_Dissertation.pdf" target="_blank" rel="noopener">Read report<i data-icon="ext"></i></a><a class="btn" href="Dev_Srivastava_Dissertation.pdf" download><i data-icon="download"></i>Download PDF</a></div>
+<button class="link" id="cite">Copy citation <i data-icon="copy"></i></button><p id="citation" hidden></p>
+</div></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="">Dev Srivastava</a><a data-repo="tree/main/Notebooks">Notebooks</a><a data-repo="tree/main/results-and-figures/04_final">Results &amp; figures</a><a data-repo="blob/main/REPRODUCIBILITY.md">Reproducibility</a><a href="#overview" aria-label="Back to top"><i data-icon="up"></i></a></footer>
+</body></html>
